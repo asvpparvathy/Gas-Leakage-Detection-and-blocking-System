@@ -1,0 +1,36 @@
+import java.util.Scanner;
+
+public class GasLeakageSystem {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        int sensorInput;  // 1 = gas detected, 0 = safe
+        boolean relay = false;
+        boolean led = false;
+
+        System.out.println("=== Gas Leakage Detection and Cutoff System Simulation ===");
+
+        while (true) {
+            System.out.print("Enter sensor value (1 = Gas Leak, 0 = Safe): ");
+            sensorInput = sc.nextInt();
+
+            if (sensorInput == 1) {
+                led = true;
+                relay = true;
+                System.out.println("Gas Leak Detected! LED ON, Valve CLOSED (Relay ON)");
+                System.out.println(" Sending alert to mobile app via NodeMCU...");
+            } else {
+                led = false;
+                relay = false;
+                System.out.println(" No Leak. LED OFF, Valve OPEN (Relay OFF)");
+            }
+
+            // Simulate delay (like Arduino's delay(100))
+            try {
+                Thread.sleep(1000);
+            } catch (InterruptedException e) {
+                e.printStackTrace();
+            }
+        }
+    }
+}
